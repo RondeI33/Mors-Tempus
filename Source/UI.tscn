@@ -1,0 +1,217 @@
+[gd_scene load_steps=19 format=3 uid="uid://c2gy7emxvld0l"]
+
+[ext_resource type="Texture2D" uid="uid://cga768vsvwums" path="res://Sprites/UI/UIBackGround.png" id="1_qiqou"]
+[ext_resource type="Script" path="res://ui.gd" id="2_exapt"]
+[ext_resource type="Texture2D" uid="uid://ce3gqvkoi6qk8" path="res://Sprites/UI/WeaponSlot.png" id="2_wprsf"]
+[ext_resource type="Texture2D" uid="uid://cx2lbokxftx44" path="res://Sprites/UI/1-Key.png" id="3_5mrb1"]
+[ext_resource type="Texture2D" uid="uid://d1hdvy2mim8d0" path="res://Sprites/Weapons/sabre.png" id="3_6uqyh"]
+[ext_resource type="Texture2D" uid="uid://d0xq6tswnji88" path="res://Sprites/UI/WeaponSlotSelected.png" id="3_wt52k"]
+[ext_resource type="Texture2D" uid="uid://b4c1msr4mkkk4" path="res://Sprites/UI/2-Key.png" id="4_80mp3"]
+[ext_resource type="Texture2D" uid="uid://6we3v6f13s03" path="res://Sprites/Weapons/revolver.png" id="6_06wcd"]
+[ext_resource type="Texture2D" uid="uid://wj3wkk46td27" path="res://Sprites/UI/backpack.png" id="9_pmtx8"]
+[ext_resource type="Texture2D" uid="uid://eh7l55vx0xh3" path="res://Sprites/UI/B-Key.png" id="10_ln3ue"]
+[ext_resource type="Texture2D" uid="uid://ba0kph0m1lhxh" path="res://Sprites/UI/L-Key.png" id="11_55mea"]
+[ext_resource type="Texture2D" uid="uid://503ekpcsern3" path="res://Sprites/UI/door.png" id="12_4u1df"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qewgv"]
+size = Vector2(208, 96)
+
+[sub_resource type="Animation" id="Animation_am020"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSlot1/canvas:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_wt52k")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("WeaponSlot2/canvas:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_wt52k")]
+}
+
+[sub_resource type="Animation" id="Animation_ihunr"]
+resource_name = "weapon1"
+length = 0.2
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSlot1/canvas:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("3_wt52k"), ExtResource("2_wprsf")]
+}
+
+[sub_resource type="Animation" id="Animation_jlnkh"]
+resource_name = "weapon2"
+length = 0.2
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("WeaponSlot2/canvas:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("3_wt52k"), ExtResource("2_wprsf")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_28lhp"]
+_data = {
+"RESET": SubResource("Animation_am020"),
+"weapon1": SubResource("Animation_ihunr"),
+"weapon2": SubResource("Animation_jlnkh")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5v0cx"]
+size = Vector2(1920, 952)
+
+[node name="UI" type="TextureRect"]
+light_mask = 5
+visibility_layer = 4
+texture_filter = 1
+offset_right = 1920.0
+offset_bottom = 128.0
+texture = ExtResource("1_qiqou")
+stretch_mode = 1
+script = ExtResource("2_exapt")
+
+[node name="WeaponSlot1" type="Area2D" parent="."]
+light_mask = 5
+visibility_layer = 4
+position = Vector2(64, 16)
+
+[node name="canvas" type="TextureRect" parent="WeaponSlot1"]
+light_mask = 5
+visibility_layer = 4
+offset_right = 208.0
+offset_bottom = 96.0
+texture = ExtResource("3_wt52k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponSlot1"]
+position = Vector2(105, 49)
+shape = SubResource("RectangleShape2D_qewgv")
+
+[node name="Sword" type="TextureRect" parent="WeaponSlot1"]
+offset_left = 24.0
+offset_top = 9.0
+offset_right = 80.0
+offset_bottom = 49.0
+scale = Vector2(3, 2)
+texture = ExtResource("3_6uqyh")
+
+[node name="TextureRect" type="TextureRect" parent="WeaponSlot1"]
+offset_left = 88.0
+offset_top = 61.0
+offset_right = 128.0
+offset_bottom = 101.0
+texture = ExtResource("3_5mrb1")
+
+[node name="WeaponSlot2" type="Area2D" parent="."]
+light_mask = 5
+visibility_layer = 4
+position = Vector2(304, 16)
+
+[node name="canvas" type="TextureRect" parent="WeaponSlot2"]
+light_mask = 5
+visibility_layer = 4
+offset_right = 208.0
+offset_bottom = 96.0
+texture = ExtResource("3_wt52k")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="WeaponSlot2"]
+position = Vector2(104, 49)
+shape = SubResource("RectangleShape2D_qewgv")
+
+[node name="Weapon" type="TextureRect" parent="WeaponSlot2"]
+offset_left = 42.0
+offset_top = 8.0
+offset_right = 82.0
+offset_bottom = 48.0
+scale = Vector2(3.5, 2)
+texture = ExtResource("6_06wcd")
+
+[node name="TextureRect2" type="TextureRect" parent="WeaponSlot2"]
+offset_left = 88.0
+offset_top = 61.0
+offset_right = 128.0
+offset_bottom = 101.0
+texture = ExtResource("4_80mp3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_28lhp")
+}
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_28lhp")
+}
+
+[node name="MouseDetect" type="Area2D" parent="."]
+collision_layer = 32768
+collision_mask = 32768
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MouseDetect"]
+position = Vector2(960, 604)
+shape = SubResource("RectangleShape2D_5v0cx")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1327.0
+offset_top = 18.0
+offset_right = 1391.0
+offset_bottom = 82.0
+texture = ExtResource("9_pmtx8")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1340.0
+offset_top = 78.0
+offset_right = 1380.0
+offset_bottom = 118.0
+texture = ExtResource("10_ln3ue")
+
+[node name="TextureRect4" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1485.0
+offset_top = 77.0
+offset_right = 1525.0
+offset_bottom = 117.0
+texture = ExtResource("11_55mea")
+
+[node name="TextureRect3" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1472.0
+offset_top = 18.0
+offset_right = 1536.0
+offset_bottom = 82.0
+texture = ExtResource("12_4u1df")
+
+[connection signal="mouse_entered" from="WeaponSlot1" to="." method="_on_weapon_slot_1_mouse_entered"]
+[connection signal="mouse_exited" from="WeaponSlot1" to="." method="_on_weapon_slot_1_mouse_exited"]
+[connection signal="mouse_shape_entered" from="WeaponSlot2" to="." method="_on_weapon_slot_2_mouse_shape_entered"]
+[connection signal="mouse_shape_exited" from="WeaponSlot2" to="." method="_on_weapon_slot_2_mouse_shape_exited"]
+[connection signal="mouse_entered" from="MouseDetect" to="." method="_on_mouse_detect_mouse_entered"]
+[connection signal="mouse_exited" from="MouseDetect" to="." method="_on_mouse_detect_mouse_exited"]

@@ -1,0 +1,54 @@
+[gd_scene load_steps=5 format=3 uid="uid://buifi8wxudxn5"]
+
+[ext_resource type="Script" uid="uid://vrd6sbyo4fmm" path="res://pickup_rifle_shop.gd" id="1_u3oh8"]
+[ext_resource type="Texture2D" uid="uid://dn17h2togy441" path="res://Sprites/UI/G-Key.png" id="2_3e81n"]
+[ext_resource type="Texture2D" uid="uid://dhppjjsgk3gyd" path="res://Sprites/Weapons/rifle.png" id="3_vuf6j"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f51x4"]
+radius = 75.0
+
+[node name="pickupRifleShop" type="Area2D"]
+collision_layer = 4096
+collision_mask = 4
+script = ExtResource("1_u3oh8")
+
+[node name="Select" type="Sprite2D" parent="."]
+visible = false
+z_index = 4096
+texture_filter = 1
+position = Vector2(1, -99)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("2_3e81n")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.101961, 0.0980392, 0.0980392, 0.247059)
+z_index = 2
+texture_filter = 1
+position = Vector2(-1, 0)
+texture = ExtResource("3_vuf6j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_f51x4")
+
+[node name="MoneyText" type="RichTextLabel" parent="."]
+z_index = 2
+z_as_relative = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -269.0
+offset_top = -72.0
+offset_right = 67.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+text = "[font=res://Sprites/UI/chunky.ttf][font_size=24][color=#22FF22][bgcolor=#00000077]00:00$"
+text_direction = 2
+metadata/_edit_use_anchors_ = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

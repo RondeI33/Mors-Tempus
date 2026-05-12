@@ -1,0 +1,293 @@
+[gd_scene load_steps=20 format=3 uid="uid://d115gdwwt37po"]
+
+[ext_resource type="Script" uid="uid://bus66qikj5xnn" path="res://rooms/1.gd" id="1_dbw33"]
+[ext_resource type="PackedScene" uid="uid://bvvr8wdqet32x" path="res://pocket.tscn" id="2_bcbdc"]
+[ext_resource type="PackedScene" uid="uid://cj4my3gsgpe7l" path="res://crate.tscn" id="3_adsj7"]
+[ext_resource type="Script" uid="uid://blvxifqbn5nmu" path="res://rooms/UpArrow.gd" id="4_78txf"]
+[ext_resource type="Texture2D" uid="uid://c0o48emtkco8l" path="res://Sprites/rooms/arrow.png" id="5_p4si6"]
+[ext_resource type="Script" uid="uid://xjh7nnomg4tn" path="res://rooms/DownArrow.gd" id="6_7y24c"]
+[ext_resource type="Script" uid="uid://hf73dqnp625" path="res://rooms/leftArrow.gd" id="7_ebs1l"]
+[ext_resource type="Script" uid="uid://jg5s32gbptxv" path="res://rooms/rightArrow.gd" id="8_qgj4b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kfohx"]
+size = Vector2(100, 1080)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_24go6"]
+size = Vector2(1920, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_upsbj"]
+size = Vector2(1920, 952)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_juut3"]
+vertices = PackedVector2Array(1230.07, 906, 1910, 1081.97, 10, 1078.02, 1142, 906, 782.141, 902, 689.93, 902, 10, 154, 694.07, 314, 773.859, 314, 1910, 154, 1142, 306, 1225.93, 306)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 3, 2, 5), PackedInt32Array(5, 2, 6, 7), PackedInt32Array(8, 7, 6, 9, 10), PackedInt32Array(9, 1, 0, 11), PackedInt32Array(10, 3, 4, 8), PackedInt32Array(9, 11, 10)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(704, 324, 764, 324, 772, 892, 700, 892), PackedVector2Array(1152, 316, 1216, 316, 1220, 896, 1152, 896), PackedVector2Array(0, 144, 0, 1088, 1920, 1092, 1920, 144)])
+
+[sub_resource type="Animation" id="Animation_068rl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_mjsdl"]
+resource_name = "idle"
+loop_mode = 1
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b81ae"]
+_data = {
+&"RESET": SubResource("Animation_068rl"),
+&"idle": SubResource("Animation_mjsdl")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cckye"]
+size = Vector2(40, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4w4h3"]
+size = Vector2(47.23, 56.78)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_24yo8"]
+size = Vector2(56, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3xyj2"]
+size = Vector2(56, 44)
+
+[node name="40" type="Node2D"]
+script = ExtResource("1_dbw33")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_mask = 31
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+visible = false
+position = Vector2(-50, 540)
+shape = SubResource("RectangleShape2D_kfohx")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+visible = false
+position = Vector2(1970, 540)
+shape = SubResource("RectangleShape2D_kfohx")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(960, 70)
+shape = SubResource("RectangleShape2D_24go6")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
+visible = false
+position = Vector2(960, 1144)
+shape = SubResource("RectangleShape2D_24go6")
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Pocket" parent="Enemies" instance=ExtResource("2_bcbdc")]
+position = Vector2(612, 564)
+
+[node name="Pocket2" parent="Enemies" instance=ExtResource("2_bcbdc")]
+position = Vector2(1312, 564)
+
+[node name="Pocket3" parent="Enemies" instance=ExtResource("2_bcbdc")]
+position = Vector2(960, 468)
+
+[node name="Pocket4" parent="Enemies" instance=ExtResource("2_bcbdc")]
+position = Vector2(960, 736)
+
+[node name="playerDetect" type="Area2D" parent="."]
+visible = false
+collision_layer = 8192
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="playerDetect"]
+position = Vector2(960, 604)
+shape = SubResource("RectangleShape2D_upsbj")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Crate" parent="Node2D" instance=ExtResource("3_adsj7")]
+position = Vector2(736, 352)
+
+[node name="Crate2" parent="Node2D" instance=ExtResource("3_adsj7")]
+position = Vector2(736, 416)
+
+[node name="Crate3" parent="Node2D" instance=ExtResource("3_adsj7")]
+position = Vector2(736, 480)
+
+[node name="Crate4" parent="Node2D" instance=ExtResource("3_adsj7")]
+position = Vector2(736, 544)
+
+[node name="Crate5" parent="Node2D" instance=ExtResource("3_adsj7")]
+position = Vector2(736, 608)
+
+[node name="Crate6" parent="Node2D" instance=ExtResource("3_adsj7")]
+position = Vector2(736, 672)
+
+[node name="Crate7" parent="Node2D" instance=ExtResource("3_adsj7")]
+position = Vector2(736, 736)
+
+[node name="Crate8" parent="Node2D" instance=ExtResource("3_adsj7")]
+position = Vector2(736, 800)
+
+[node name="Crate9" parent="Node2D" instance=ExtResource("3_adsj7")]
+position = Vector2(736, 864)
+
+[node name="Crate10" parent="Node2D" instance=ExtResource("3_adsj7")]
+position = Vector2(1184, 352)
+
+[node name="Crate11" parent="Node2D" instance=ExtResource("3_adsj7")]
+position = Vector2(1184, 416)
+
+[node name="Crate12" parent="Node2D" instance=ExtResource("3_adsj7")]
+position = Vector2(1184, 480)
+
+[node name="Crate13" parent="Node2D" instance=ExtResource("3_adsj7")]
+position = Vector2(1184, 544)
+
+[node name="Crate14" parent="Node2D" instance=ExtResource("3_adsj7")]
+position = Vector2(1184, 608)
+
+[node name="Crate15" parent="Node2D" instance=ExtResource("3_adsj7")]
+position = Vector2(1184, 672)
+
+[node name="Crate16" parent="Node2D" instance=ExtResource("3_adsj7")]
+position = Vector2(1184, 736)
+
+[node name="Crate17" parent="Node2D" instance=ExtResource("3_adsj7")]
+position = Vector2(1184, 800)
+
+[node name="Crate18" parent="Node2D" instance=ExtResource("3_adsj7")]
+position = Vector2(1184, 864)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+z_index = 4096
+navigation_polygon = SubResource("NavigationPolygon_juut3")
+
+[node name="Arrows" type="Node2D" parent="."]
+
+[node name="UpArrow" type="Area2D" parent="Arrows"]
+z_index = 2
+z_as_relative = false
+collision_layer = 1024
+collision_mask = 4
+script = ExtResource("4_78txf")
+
+[node name="Sprite2D" type="Sprite2D" parent="Arrows/UpArrow"]
+position = Vector2(957.5, 176)
+scale = Vector2(5, 5)
+texture = ExtResource("5_p4si6")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Arrows/UpArrow"]
+libraries = {
+&"": SubResource("AnimationLibrary_b81ae")
+}
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arrows/UpArrow"]
+position = Vector2(960, 172)
+shape = SubResource("RectangleShape2D_cckye")
+disabled = true
+
+[node name="DownArrow" type="Area2D" parent="Arrows"]
+z_index = 2
+z_as_relative = false
+position = Vector2(4.77, 869.22)
+collision_layer = 1024
+collision_mask = 4
+script = ExtResource("6_7y24c")
+
+[node name="Sprite2D" type="Sprite2D" parent="Arrows/DownArrow"]
+position = Vector2(957.5, 176)
+rotation = 3.14159
+scale = Vector2(5, 5)
+texture = ExtResource("5_p4si6")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Arrows/DownArrow"]
+libraries = {
+&"": SubResource("AnimationLibrary_b81ae")
+}
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arrows/DownArrow"]
+position = Vector2(955.615, 178.39)
+shape = SubResource("RectangleShape2D_4w4h3")
+disabled = true
+
+[node name="LeftArrow" type="Area2D" parent="Arrows"]
+z_index = 2
+z_as_relative = false
+position = Vector2(-912, 402.895)
+collision_layer = 1024
+collision_mask = 4
+script = ExtResource("7_ebs1l")
+
+[node name="Sprite2D" type="Sprite2D" parent="Arrows/LeftArrow"]
+position = Vector2(957.5, 176)
+rotation = -1.5708
+scale = Vector2(5, 5)
+texture = ExtResource("5_p4si6")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Arrows/LeftArrow"]
+libraries = {
+&"": SubResource("AnimationLibrary_b81ae")
+}
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arrows/LeftArrow"]
+position = Vector2(960, 172)
+shape = SubResource("RectangleShape2D_24yo8")
+disabled = true
+
+[node name="RightArrow" type="Area2D" parent="Arrows"]
+z_index = 2
+z_as_relative = false
+position = Vector2(920, 402.7)
+collision_layer = 1024
+collision_mask = 4
+script = ExtResource("8_qgj4b")
+
+[node name="Sprite2D" type="Sprite2D" parent="Arrows/RightArrow"]
+position = Vector2(957.5, 176)
+rotation = 1.5708
+scale = Vector2(5, 5)
+texture = ExtResource("5_p4si6")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Arrows/RightArrow"]
+libraries = {
+&"": SubResource("AnimationLibrary_b81ae")
+}
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arrows/RightArrow"]
+position = Vector2(956, 179.3)
+shape = SubResource("RectangleShape2D_3xyj2")
+disabled = true
+
+[connection signal="body_entered" from="playerDetect" to="." method="_on_player_detect_body_entered"]
+[connection signal="body_exited" from="playerDetect" to="." method="_on_player_detect_body_exited"]
+[connection signal="body_entered" from="Arrows/UpArrow" to="Arrows/UpArrow" method="_on_body_entered"]
+[connection signal="body_entered" from="Arrows/DownArrow" to="Arrows/DownArrow" method="_on_body_entered"]
+[connection signal="body_entered" from="Arrows/LeftArrow" to="Arrows/LeftArrow" method="_on_body_entered"]
+[connection signal="body_entered" from="Arrows/RightArrow" to="Arrows/RightArrow" method="_on_body_entered"]

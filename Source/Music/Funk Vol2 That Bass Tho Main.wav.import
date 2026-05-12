@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ombdh83uvnwv"
+path="res://.godot/imported/Funk Vol2 That Bass Tho Main.wav-a58ec90d3dcbe54d9dbb6be6d87a2df8.sample"
+
+[deps]
+
+source_file="res://Music/Funk Vol2 That Bass Tho Main.wav"
+dest_files=["res://.godot/imported/Funk Vol2 That Bass Tho Main.wav-a58ec90d3dcbe54d9dbb6be6d87a2df8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

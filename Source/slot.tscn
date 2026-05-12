@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://bxrlygn72yaeh"]
+
+[ext_resource type="Script" uid="uid://cj7y7070qbr0c" path="res://slot.gd" id="1_bmbrh"]
+[ext_resource type="Texture2D" uid="uid://bfqm0c7uvcmhk" path="res://Sprites/Upgrades/slot.png" id="1_mnn35"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d102u"]
+size = Vector2(64, 64)
+
+[node name="Slot" type="Area2D"]
+collision_layer = 4096
+collision_mask = 4096
+script = ExtResource("1_bmbrh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(32, 32)
+texture = ExtResource("1_mnn35")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(32, 32)
+shape = SubResource("RectangleShape2D_d102u")
+
+[node name="Item" type="Sprite2D" parent="."]
+position = Vector2(32, 32)
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

@@ -1,0 +1,529 @@
+[gd_scene load_steps=21 format=3 uid="uid://bfm3av1thd38s"]
+
+[ext_resource type="Script" uid="uid://bus66qikj5xnn" path="res://rooms/1.gd" id="1_dlhht"]
+[ext_resource type="PackedScene" uid="uid://cj4my3gsgpe7l" path="res://crate.tscn" id="2_ifora"]
+[ext_resource type="PackedScene" uid="uid://dwoykux7o08hj" path="res://bird.tscn" id="2_obso2"]
+[ext_resource type="PackedScene" uid="uid://5mp2gyhhd2jg" path="res://alarm.tscn" id="3_58j0q"]
+[ext_resource type="Script" uid="uid://blvxifqbn5nmu" path="res://rooms/UpArrow.gd" id="3_rlkxw"]
+[ext_resource type="Texture2D" uid="uid://c0o48emtkco8l" path="res://Sprites/rooms/arrow.png" id="4_wn7yi"]
+[ext_resource type="Script" uid="uid://xjh7nnomg4tn" path="res://rooms/DownArrow.gd" id="5_ud5pm"]
+[ext_resource type="Script" uid="uid://hf73dqnp625" path="res://rooms/leftArrow.gd" id="6_wtkyj"]
+[ext_resource type="Script" uid="uid://jg5s32gbptxv" path="res://rooms/rightArrow.gd" id="7_tubnr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wbwa8"]
+size = Vector2(100, 1080)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wapab"]
+size = Vector2(1920, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1oy0x"]
+size = Vector2(1920, 952)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_fap2q"]
+vertices = PackedVector2Array(906.648, 526.078, 1018, 526, 1522, 526, 1522, 690.07, 1014, 694.078, 902, 694, 1802.21, 758, 1910, 154, 1910, 1078, 1797.79, 970, 1806.21, 246, 1801.8, 462, 6.03906, 154, 1011.19, 246, 9.96094, 1078, 1014, 970, 906, 970, 118.211, 970, 113.789, 758, 898, 329.938, 898, 246.047, 1032.18, 329.953, 1018, 438, 901.398, 442.07, 118, 241.953, 118, 458, 1718, 758, 1718, 886, 1610, 777.93, 1610, 438, 1714, 462, 1014, 886, 1014, 782.07, 394.211, 694, 397.789, 522.07, 202, 758, 201.68, 458, 1714, 333.938, 902, 777.93, 906, 886, 202, 886, 309.867, 782.07, 314.117, 437.93, 205.672, 333.938)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5), PackedInt32Array(6, 7, 8, 9), PackedInt32Array(10, 7, 6, 11), PackedInt32Array(12, 7, 10, 13), PackedInt32Array(9, 8, 14, 15), PackedInt32Array(16, 15, 14), PackedInt32Array(17, 16, 14), PackedInt32Array(17, 14, 12, 18), PackedInt32Array(19, 20, 13, 21, 22, 23), PackedInt32Array(12, 13, 20, 24), PackedInt32Array(18, 12, 24, 25), PackedInt32Array(26, 27, 28, 29, 30), PackedInt32Array(28, 27, 31, 32), PackedInt32Array(5, 33, 34, 0), PackedInt32Array(35, 18, 25, 36), PackedInt32Array(11, 6, 26, 30), PackedInt32Array(37, 30, 29), PackedInt32Array(21, 37, 29, 22), PackedInt32Array(38, 5, 4, 32, 39), PackedInt32Array(31, 15, 16, 39), PackedInt32Array(32, 31, 39), PackedInt32Array(38, 39, 40, 41), PackedInt32Array(41, 40, 35, 42), PackedInt32Array(42, 35, 36, 43), PackedInt32Array(42, 43, 19, 23), PackedInt32Array(23, 22, 1, 0)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(124, 768, 128, 960, 1788, 960, 1792, 768, 1728, 768, 1728, 896, 192, 896, 192, 768), PackedVector2Array(1028, 448, 1028, 516, 1532, 516, 1532, 700, 1024, 704, 1024, 772, 1600, 768, 1600, 448), PackedVector2Array(-4, 144, 1920, 144, 1920, 1088, 0, 1088), PackedVector2Array(320, 772, 892, 768, 892, 704, 384, 704, 388, 512, 896, 516, 892, 452, 324, 448), PackedVector2Array(192, 448, 196, 324, 888, 320, 1040, 320, 1724, 324, 1724, 452, 1792, 452, 1796, 256, 1025.23, 256, 888, 256, 128, 252, 128, 448), PackedVector2Array(888, 256, 888, 320, 1040, 320, 1024, 256), PackedVector2Array(896, 896, 1024, 896, 1024, 960, 896, 960)])
+
+[sub_resource type="Animation" id="Animation_068rl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_mjsdl"]
+resource_name = "idle"
+loop_mode = 1
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_b81ae"]
+_data = {
+&"RESET": SubResource("Animation_068rl"),
+&"idle": SubResource("Animation_mjsdl")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m3eod"]
+size = Vector2(40, 58)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7yula"]
+size = Vector2(47.23, 56.78)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bh2ea"]
+size = Vector2(56, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enx8c"]
+size = Vector2(56, 44)
+
+[node name="9" type="Node2D"]
+script = ExtResource("1_dlhht")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_mask = 31
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+visible = false
+position = Vector2(-50, 540)
+shape = SubResource("RectangleShape2D_wbwa8")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+visible = false
+position = Vector2(1970, 540)
+shape = SubResource("RectangleShape2D_wbwa8")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(960, 70)
+shape = SubResource("RectangleShape2D_wapab")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
+visible = false
+position = Vector2(960, 1144)
+shape = SubResource("RectangleShape2D_wapab")
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Bird" parent="Enemies" instance=ExtResource("2_obso2")]
+position = Vector2(544, 608)
+
+[node name="Alarm" parent="Enemies" instance=ExtResource("3_58j0q")]
+position = Vector2(1376, 608)
+
+[node name="playerDetect" type="Area2D" parent="."]
+visible = false
+collision_layer = 8192
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="playerDetect"]
+position = Vector2(960, 604)
+shape = SubResource("RectangleShape2D_1oy0x")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Crate" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(160, 288)
+
+[node name="Crate27" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(160, 352)
+
+[node name="Crate28" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(160, 416)
+
+[node name="Crate34" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(160, 800)
+
+[node name="Crate35" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(160, 864)
+
+[node name="Crate40" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(352, 480)
+
+[node name="Crate41" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(352, 544)
+
+[node name="Crate79" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(352, 608)
+
+[node name="Crate80" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(352, 672)
+
+[node name="Crate81" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(352, 736)
+
+[node name="Crate82" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1568, 480)
+
+[node name="Crate83" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1568, 544)
+
+[node name="Crate84" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1568, 608)
+
+[node name="Crate85" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1568, 672)
+
+[node name="Crate36" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(160, 928)
+
+[node name="Crate37" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1760, 352)
+
+[node name="Crate38" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1760, 416)
+
+[node name="Crate44" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1760, 800)
+
+[node name="Crate45" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1760, 864)
+
+[node name="Crate46" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1760, 928)
+
+[node name="Crate2" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(224, 288)
+
+[node name="Crate3" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(288, 288)
+
+[node name="Crate4" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(352, 288)
+
+[node name="Crate5" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(416, 288)
+
+[node name="Crate6" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(480, 288)
+
+[node name="Crate7" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(544, 288)
+
+[node name="Crate8" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(608, 288)
+
+[node name="Crate9" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(672, 288)
+
+[node name="Crate10" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(736, 288)
+
+[node name="Crate11" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(800, 288)
+
+[node name="Crate12" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(864, 288)
+
+[node name="Crate15" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1056, 288)
+
+[node name="Crate16" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1120, 288)
+
+[node name="Crate17" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1184, 288)
+
+[node name="Crate18" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1248, 288)
+
+[node name="Crate19" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1312, 288)
+
+[node name="Crate20" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1376, 288)
+
+[node name="Crate21" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1440, 288)
+
+[node name="Crate22" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1504, 288)
+
+[node name="Crate23" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1568, 288)
+
+[node name="Crate24" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1632, 288)
+
+[node name="Crate25" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1696, 288)
+
+[node name="Crate47" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(224, 928)
+
+[node name="Crate48" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(288, 928)
+
+[node name="Crate49" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(352, 928)
+
+[node name="Crate50" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(416, 928)
+
+[node name="Crate51" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(480, 928)
+
+[node name="Crate52" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(544, 928)
+
+[node name="Crate53" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(608, 928)
+
+[node name="Crate54" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(672, 928)
+
+[node name="Crate55" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(736, 928)
+
+[node name="Crate56" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(800, 928)
+
+[node name="Crate57" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(864, 928)
+
+[node name="Crate91" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(416, 736)
+
+[node name="Crate92" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(480, 736)
+
+[node name="Crate93" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(544, 736)
+
+[node name="Crate94" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(608, 736)
+
+[node name="Crate95" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(672, 736)
+
+[node name="Crate96" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(736, 736)
+
+[node name="Crate97" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(800, 736)
+
+[node name="Crate98" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(864, 736)
+
+[node name="Crate111" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(416, 480)
+
+[node name="Crate112" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(480, 480)
+
+[node name="Crate113" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(544, 480)
+
+[node name="Crate114" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(608, 480)
+
+[node name="Crate115" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(672, 480)
+
+[node name="Crate116" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(736, 480)
+
+[node name="Crate117" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(800, 480)
+
+[node name="Crate118" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(864, 480)
+
+[node name="Crate58" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1056, 736)
+
+[node name="Crate59" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1120, 736)
+
+[node name="Crate71" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1184, 736)
+
+[node name="Crate72" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1248, 736)
+
+[node name="Crate73" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1312, 736)
+
+[node name="Crate74" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1376, 736)
+
+[node name="Crate75" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1440, 736)
+
+[node name="Crate76" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1504, 736)
+
+[node name="Crate77" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1568, 736)
+
+[node name="Crate99" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1060, 480)
+
+[node name="Crate100" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1124, 480)
+
+[node name="Crate101" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1188, 480)
+
+[node name="Crate102" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1252, 480)
+
+[node name="Crate103" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1316, 480)
+
+[node name="Crate104" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1380, 480)
+
+[node name="Crate105" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1444, 480)
+
+[node name="Crate106" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1508, 480)
+
+[node name="Crate60" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1056, 928)
+
+[node name="Crate61" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1120, 928)
+
+[node name="Crate62" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1184, 928)
+
+[node name="Crate63" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1248, 928)
+
+[node name="Crate64" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1312, 928)
+
+[node name="Crate65" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1376, 928)
+
+[node name="Crate66" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1440, 928)
+
+[node name="Crate67" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1504, 928)
+
+[node name="Crate68" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1568, 928)
+
+[node name="Crate69" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1632, 928)
+
+[node name="Crate70" parent="Node2D" instance=ExtResource("2_ifora")]
+position = Vector2(1696, 928)
+
+[node name="Crate26" parent="Node2D" instance=ExtResource("2_ifora")]
+visible = false
+position = Vector2(1760, 288)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+z_index = 4096
+navigation_polygon = SubResource("NavigationPolygon_fap2q")
+
+[node name="Arrows" type="Node2D" parent="."]
+
+[node name="UpArrow" type="Area2D" parent="Arrows"]
+z_index = 2
+z_as_relative = false
+collision_layer = 1024
+collision_mask = 4
+script = ExtResource("3_rlkxw")
+
+[node name="Sprite2D" type="Sprite2D" parent="Arrows/UpArrow"]
+position = Vector2(957.5, 176)
+scale = Vector2(5, 5)
+texture = ExtResource("4_wn7yi")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Arrows/UpArrow"]
+libraries = {
+&"": SubResource("AnimationLibrary_b81ae")
+}
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arrows/UpArrow"]
+position = Vector2(960, 172)
+shape = SubResource("RectangleShape2D_m3eod")
+disabled = true
+
+[node name="DownArrow" type="Area2D" parent="Arrows"]
+z_index = 2
+z_as_relative = false
+position = Vector2(4.77, 869.22)
+collision_layer = 1024
+collision_mask = 4
+script = ExtResource("5_ud5pm")
+
+[node name="Sprite2D" type="Sprite2D" parent="Arrows/DownArrow"]
+position = Vector2(957.5, 176)
+rotation = 3.14159
+scale = Vector2(5, 5)
+texture = ExtResource("4_wn7yi")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Arrows/DownArrow"]
+libraries = {
+&"": SubResource("AnimationLibrary_b81ae")
+}
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arrows/DownArrow"]
+position = Vector2(955.615, 178.39)
+shape = SubResource("RectangleShape2D_7yula")
+disabled = true
+
+[node name="LeftArrow" type="Area2D" parent="Arrows"]
+z_index = 2
+z_as_relative = false
+position = Vector2(-912, 402.895)
+collision_layer = 1024
+collision_mask = 4
+script = ExtResource("6_wtkyj")
+
+[node name="Sprite2D" type="Sprite2D" parent="Arrows/LeftArrow"]
+position = Vector2(957.5, 176)
+rotation = -1.5708
+scale = Vector2(5, 5)
+texture = ExtResource("4_wn7yi")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Arrows/LeftArrow"]
+libraries = {
+&"": SubResource("AnimationLibrary_b81ae")
+}
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arrows/LeftArrow"]
+position = Vector2(960, 172)
+shape = SubResource("RectangleShape2D_bh2ea")
+disabled = true
+
+[node name="RightArrow" type="Area2D" parent="Arrows"]
+z_index = 2
+z_as_relative = false
+position = Vector2(920, 402.7)
+collision_layer = 1024
+collision_mask = 4
+script = ExtResource("7_tubnr")
+
+[node name="Sprite2D" type="Sprite2D" parent="Arrows/RightArrow"]
+position = Vector2(957.5, 176)
+rotation = 1.5708
+scale = Vector2(5, 5)
+texture = ExtResource("4_wn7yi")
+hframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Arrows/RightArrow"]
+libraries = {
+&"": SubResource("AnimationLibrary_b81ae")
+}
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arrows/RightArrow"]
+position = Vector2(956, 179.3)
+shape = SubResource("RectangleShape2D_enx8c")
+disabled = true
+
+[connection signal="body_entered" from="playerDetect" to="." method="_on_player_detect_body_entered"]
+[connection signal="body_exited" from="playerDetect" to="." method="_on_player_detect_body_exited"]
+[connection signal="body_entered" from="Arrows/UpArrow" to="Arrows/UpArrow" method="_on_body_entered"]
+[connection signal="body_entered" from="Arrows/DownArrow" to="Arrows/DownArrow" method="_on_body_entered"]
+[connection signal="body_entered" from="Arrows/LeftArrow" to="Arrows/LeftArrow" method="_on_body_entered"]
+[connection signal="body_entered" from="Arrows/RightArrow" to="Arrows/RightArrow" method="_on_body_entered"]

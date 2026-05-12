@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://c402jyq48npnm"]
+
+[ext_resource type="Script" path="res://time_bullet.gd" id="1_ifhgs"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ol3o6"]
+radius = 28.0713
+
+[node name="TimeBullet" type="Area2D"]
+top_level = true
+collision_layer = 16
+collision_mask = 1029
+script = ExtResource("1_ifhgs")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+z_index = 2
+z_as_relative = false
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 29.0
+offset_bottom = 102.0
+bbcode_enabled = true
+text = "[font=res://Sprites/UI/chunky.ttf][font_size=28+damage][color=#FF3333][outline_size=12] 12"
+fit_content = true
+text_direction = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RichTextLabel"]
+position = Vector2(36, 21)
+shape = SubResource("CircleShape2D_ol3o6")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

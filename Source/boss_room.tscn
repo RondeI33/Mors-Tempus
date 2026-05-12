@@ -1,0 +1,585 @@
+[gd_scene load_steps=21 format=3 uid="uid://ctyqfm6enqefj"]
+
+[ext_resource type="Script" path="res://boss_room.gd" id="1_35tqc"]
+[ext_resource type="PackedScene" uid="uid://c365xxf7qb5o5" path="res://boss.tscn" id="2_8evei"]
+[ext_resource type="Texture2D" uid="uid://rhmhqyj5cx7e" path="res://Sprites/warning.png" id="3_gsp3l"]
+[ext_resource type="Texture2D" uid="uid://bqh6egu7h6umw" path="res://Sprites/Boss/attack.png" id="4_gyggo"]
+[ext_resource type="Texture2D" uid="uid://3rtjn3b7rjda" path="res://Sprites/Boss/healthBarEmpty.png" id="5_5l88e"]
+[ext_resource type="Texture2D" uid="uid://b8udwfmfultik" path="res://Sprites/Boss/healthBarFull.png" id="6_y880r"]
+[ext_resource type="AudioStream" uid="uid://mbd5wbf6ukfm" path="res://SFX/alert.wav" id="7_bp5yu"]
+[ext_resource type="AudioStream" uid="uid://dc8tx0lsokp8a" path="res://SFX/shootEnemy.wav" id="7_xvhn2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_21xdl"]
+size = Vector2(100, 1080)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eeyur"]
+size = Vector2(1920, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jdco8"]
+size = Vector2(322, 1272)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t6shq"]
+size = Vector2(200, 2232)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_75sek"]
+size = Vector2(216.805, 2219.87)
+
+[sub_resource type="Animation" id="Animation_l1lst"]
+resource_name = "DangerRight"
+length = 2.25
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Danger2:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Danger2/Node2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true, false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Spike2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.5, 1.75, 2.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-2696, 608), Vector2(-376, 608), Vector2(-2696, 608)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("attackDelay")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(2.25),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [-1],
+"method": &"start"
+}]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Alert")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Shoot")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(1.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_iyjqa"]
+resource_name = "DangerUp"
+length = 2.25
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Danger:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Danger/Sprite2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Danger/Sprite2D2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Spike:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.5, 1.75, 2.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-8, 1280), Vector2(-8, 0), Vector2(-8, 1280)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("attackDelay")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(2.25),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [-1],
+"method": &"start"
+}]
+}
+tracks/5/type = "method"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Alert")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}, {
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Shoot")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(1.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_paekw"]
+resource_name = "DangerUp2"
+length = 2.25
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Danger:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Danger/Sprite2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Danger/Sprite2D2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [true, false, true, false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Spike:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.5, 1.75, 2.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-8, 1280), Vector2(-8, 0), Vector2(-8, 1280)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("attackDelay")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(2.25),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [-1],
+"method": &"start"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_f2dju"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Danger:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Danger/Sprite2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Danger/Sprite2D2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Spike:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-8, 1280)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Danger2:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Danger2/Node2D:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Spike2:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-2696, 608)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_oflmu"]
+_data = {
+"DangerRight": SubResource("Animation_l1lst"),
+"DangerUp": SubResource("Animation_iyjqa"),
+"DangerUp2": SubResource("Animation_paekw"),
+"RESET": SubResource("Animation_f2dju")
+}
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_lp8tq"]
+random_pitch = 1.5
+streams_count = 1
+stream_0/stream = ExtResource("7_xvhn2")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oaiiy"]
+size = Vector2(1920, 952)
+
+[node name="bossRoom" type="Node2D"]
+script = ExtResource("1_35tqc")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_mask = 31
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+visible = false
+position = Vector2(-50, 540)
+shape = SubResource("RectangleShape2D_21xdl")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D"]
+visible = false
+position = Vector2(1970, 540)
+shape = SubResource("RectangleShape2D_21xdl")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(960, 70)
+shape = SubResource("RectangleShape2D_eeyur")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D"]
+visible = false
+position = Vector2(960, 1144)
+shape = SubResource("RectangleShape2D_eeyur")
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Boss" parent="Enemies" instance=ExtResource("2_8evei")]
+position = Vector2(960, 464)
+
+[node name="Spike" parent="Enemies/Boss" index="6"]
+position = Vector2(-8, 1280)
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemies/Boss/Spike" index="0"]
+z_index = 2
+z_as_relative = false
+position = Vector2(-808, -16)
+scale = Vector2(9.215, 4.21)
+texture = ExtResource("4_gyggo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Boss/Spike" index="1"]
+z_index = 4096
+z_as_relative = false
+position = Vector2(-793, -20)
+shape = SubResource("RectangleShape2D_jdco8")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Enemies/Boss/Spike" index="2"]
+z_index = 2
+z_as_relative = false
+position = Vector2(784.805, -11.87)
+scale = Vector2(9.215, 4.21)
+texture = ExtResource("4_gyggo")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Enemies/Boss/Spike" index="3"]
+z_index = 4096
+z_as_relative = false
+position = Vector2(799.805, -15.87)
+shape = SubResource("RectangleShape2D_jdco8")
+
+[node name="Danger" type="Node2D" parent="Enemies/Boss"]
+visible = false
+z_index = 2
+
+[node name="ColorRect" type="ColorRect" parent="Enemies/Boss/Danger"]
+modulate = Color(1, 0, 0, 0.545098)
+offset_left = -960.0
+offset_top = -328.0
+offset_right = -640.74
+offset_bottom = 624.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemies/Boss/Danger"]
+position = Vector2(-797.495, 184)
+texture = ExtResource("3_gsp3l")
+
+[node name="ColorRect2" type="ColorRect" parent="Enemies/Boss/Danger"]
+modulate = Color(1, 0, 0, 0.545098)
+offset_left = 640.0
+offset_top = -320.0
+offset_right = 959.26
+offset_bottom = 632.0
+
+[node name="Sprite2D2" type="Sprite2D" parent="Enemies/Boss/Danger"]
+position = Vector2(802.505, 192)
+texture = ExtResource("3_gsp3l")
+
+[node name="Danger2" type="Node2D" parent="Enemies/Boss"]
+visible = false
+z_index = 2
+position = Vector2(-336, 640)
+rotation = 1.5708
+
+[node name="ColorRect" type="ColorRect" parent="Enemies/Boss/Danger2"]
+modulate = Color(1, 0, 0, 0.545098)
+offset_left = -960.0
+offset_top = -1296.0
+offset_right = -760.0
+offset_bottom = 624.0
+
+[node name="ColorRect2" type="ColorRect" parent="Enemies/Boss/Danger2"]
+modulate = Color(1, 0, 0, 0.545098)
+offset_left = -416.0
+offset_top = -1296.0
+offset_right = -216.0
+offset_bottom = 624.0
+
+[node name="Node2D" type="Node2D" parent="Enemies/Boss/Danger2"]
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemies/Boss/Danger2/Node2D"]
+position = Vector2(-864, -336)
+texture = ExtResource("3_gsp3l")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Enemies/Boss/Danger2/Node2D"]
+position = Vector2(-312, -344)
+texture = ExtResource("3_gsp3l")
+
+[node name="Spike2" type="Area2D" parent="Enemies/Boss"]
+position = Vector2(-2696, 608)
+rotation = 1.5708
+collision_layer = 2
+collision_mask = 12
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemies/Boss/Spike2"]
+z_index = 2
+z_as_relative = false
+position = Vector2(-840, -528)
+scale = Vector2(5.895, 7.364)
+texture = ExtResource("4_gyggo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/Boss/Spike2"]
+z_index = 4096
+z_as_relative = false
+position = Vector2(-836, -532)
+shape = SubResource("RectangleShape2D_t6shq")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Enemies/Boss/Spike2"]
+z_index = 2
+z_as_relative = false
+position = Vector2(-296, -528)
+scale = Vector2(5.895, 7.364)
+texture = ExtResource("4_gyggo")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Enemies/Boss/Spike2"]
+z_index = 4096
+z_as_relative = false
+position = Vector2(-283.598, -530.065)
+shape = SubResource("RectangleShape2D_75sek")
+
+[node name="AnimationPlayer4" type="AnimationPlayer" parent="Enemies/Boss"]
+libraries = {
+"": SubResource("AnimationLibrary_oflmu")
+}
+
+[node name="shootBullets" type="Timer" parent="Enemies/Boss"]
+wait_time = 0.075
+
+[node name="attackDelay" type="Timer" parent="Enemies/Boss"]
+wait_time = 4.0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Enemies/Boss"]
+z_index = 2
+z_as_relative = false
+offset_left = -960.0
+offset_top = 496.0
+offset_right = 960.0
+offset_bottom = 623.0
+max_value = 4000.0
+texture_under = ExtResource("5_5l88e")
+texture_progress = ExtResource("6_y880r")
+
+[node name="Shoot" type="AudioStreamPlayer2D" parent="Enemies/Boss"]
+stream = SubResource("AudioStreamRandomizer_lp8tq")
+volume_db = -13.0
+
+[node name="Alert" type="AudioStreamPlayer2D" parent="Enemies/Boss"]
+stream = ExtResource("7_bp5yu")
+volume_db = -6.0
+max_polyphony = 10
+
+[node name="playerDetect" type="Area2D" parent="."]
+visible = false
+collision_layer = 8192
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="playerDetect"]
+position = Vector2(960, 604)
+shape = SubResource("RectangleShape2D_oaiiy")
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[connection signal="body_entered" from="Enemies/Boss/Spike2" to="Enemies/Boss" method="_on_spike_body_entered"]
+[connection signal="timeout" from="Enemies/Boss/shootBullets" to="Enemies/Boss" method="_on_shoot_bullets_timeout"]
+[connection signal="timeout" from="Enemies/Boss/attackDelay" to="Enemies/Boss" method="_on_attack_delay_timeout"]
+[connection signal="body_entered" from="playerDetect" to="." method="_on_player_detect_body_entered"]
+[connection signal="body_exited" from="playerDetect" to="." method="_on_player_detect_body_exited"]
+
+[editable path="Enemies/Boss"]

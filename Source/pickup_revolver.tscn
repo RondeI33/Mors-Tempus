@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://biimvgec43fwt"]
+
+[ext_resource type="Script" path="res://pickup_revolver.gd" id="1_7ksg5"]
+[ext_resource type="Texture2D" uid="uid://bdu485tqgmnd7" path="res://Sprites/UI/E-Key.png" id="2_xp8yh"]
+[ext_resource type="Texture2D" uid="uid://6we3v6f13s03" path="res://Sprites/Weapons/revolver.png" id="3_65bs6"]
+[ext_resource type="Texture2D" uid="uid://cmmklcpfpf2ul" path="res://Sprites/shadow.png" id="4_3sn56"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p2miw"]
+radius = 75.0
+
+[node name="pickupRevolver" type="Area2D"]
+collision_layer = 4096
+collision_mask = 4
+script = ExtResource("1_7ksg5")
+
+[node name="Select" type="Sprite2D" parent="."]
+visible = false
+z_index = 4096
+texture_filter = 1
+position = Vector2(0, -43.2)
+scale = Vector2(1.05, 1.05)
+texture = ExtResource("2_xp8yh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.101961, 0.0980392, 0.0980392, 0.247059)
+z_index = 2
+texture = ExtResource("3_65bs6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_p2miw")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = 1
+z_as_relative = false
+position = Vector2(0, 14)
+scale = Vector2(0.235, 0.235)
+texture = ExtResource("4_3sn56")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

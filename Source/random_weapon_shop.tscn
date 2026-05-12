@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://djvulftclbtqq"]
+
+[ext_resource type="Script" path="res://random_weapon_shop.gd" id="1_mmys4"]
+
+[node name="RandomWeaponShop" type="Node2D"]
+script = ExtResource("1_mmys4")

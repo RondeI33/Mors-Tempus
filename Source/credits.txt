@@ -1,0 +1,30 @@
+Textures:
+	by Proxy Games from opengameart.org https://opengameart.org/content/wooden-crate-texture
+	by Sogomn from opengameart.org https://opengameart.org/content/explosion-3
+	by Gerald Burke from opengameart.org https://opengameart.org/content/geralds-keys-0
+	by AntumDeluge from opengameart.org https://opengameart.org/node/120825
+	by AntumDeluge from opengameart.org https://opengameart.org/content/cc0-sword-icons
+	by not-jam from itch.io https://not-jam.itch.io/not-jam-font-pack
+	by not-jam from itch.io https://not-jam.itch.io/haunted-hotel-asset-pack?download
+	by asgaard42 from itch.io https://asgaard42.itch.io/pixel-weapons-pack
+
+	
+Sound Effects:
+	by bart from opengameart.org https://opengameart.org/content/heartbeat-sounds
+	by floraphonic from Pixabay https://pixabay.com/users/floraphonic-38928062/
+	by madvedj (Freesound) from Pixabay https://pixabay.com/sound-effects/banknote-counter-106014/
+	by RenaAnimates from Pixabay https://pixabay.com/sound-effects/crowd-cheering-sound-effect-258730/
+	by freesound_community from Pixabay https://pixabay.com/users/freesound_community-46691455/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=80221
+	by DrPetter port of sfxr https://sfxr.me/
+	by AudioPapkin from Pixabay https://pixabay.com/sound-effects/wall-clock-ticking-308746/
+	by Alban_Gogh from Pixabay https://pixabay.com/sound-effects/gong-sound-effect-308757/
+	
+Music:
+	Proof of ownership:	https://imgur.com/a/3Ha2T3m
+
+		by Ovani Sound Ambient Music Pack Vol. 8 Flowers in May https://ovanisound.com/products/ambient-music-pack-vol-8?_pos=1&_psq=Ambient+Music+Pack+Vol.+8&_ss=e&_v=1.0
+		by Ovani Sound  Funk Music Pack Vol. 2 That bass tho https://ovanisound.com/products/sci-fi-horror-music-pack-vol-2?_pos=2&_psq=sc+fi+horror&_ss=e&_v=1.0
+		by Ovani Sound Funk Music Pack Vol. 2 B-Town https://ovanisound.com/products/funk-music-pack-vol-2?_pos=2&_psq=funk+music+pack&_ss=e&_v=1.0
+		by Ovani Sound Chiptune Music Pack Vol. 5 Ready? GO! https://ovanisound.com/products/chiptune-music-pack-vol-5?_pos=2&_psq=chiptune+music+pack&_ss=e&_v=1.0
+	
+	

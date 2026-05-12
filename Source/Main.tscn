@@ -1,0 +1,421 @@
+[gd_scene load_steps=22 format=3 uid="uid://ck8ymmf500xx7"]
+
+[ext_resource type="Script" uid="uid://c05y310x4xlha" path="res://main.gd" id="1_ko71g"]
+[ext_resource type="Texture2D" uid="uid://bf7drvo1i2cpj" path="res://Sprites/Boss/ClockOff.png" id="5_q7le2"]
+[ext_resource type="Texture2D" uid="uid://ctavivb86y6oe" path="res://Sprites/Boss/Minute.png" id="6_ifero"]
+[ext_resource type="Texture2D" uid="uid://buer60bqhrgmx" path="res://Sprites/Boss/Hour.png" id="7_b7m0t"]
+[ext_resource type="Texture2D" uid="uid://bf3ogip7kti0u" path="res://Sprites/Boss/Core.png" id="8_o2xpk"]
+[ext_resource type="AudioStream" uid="uid://jvdrqux8a6ew" path="res://SFX/gong.wav" id="9_w3o45"]
+[ext_resource type="AudioStream" uid="uid://cffodye8xqdoj" path="res://Music/Ambient Vol8 Flowers In May Intensity 1.wav" id="10_0v8es"]
+[ext_resource type="AudioStream" uid="uid://ombdh83uvnwv" path="res://Music/Funk Vol2 That Bass Tho Main.wav" id="11_8y68j"]
+[ext_resource type="Texture2D" uid="uid://bqjf4ojqatbxm" path="res://Sprites/UI/crosshair1.png" id="11_e3sdf"]
+[ext_resource type="Script" uid="uid://bs6xqpoybemge" path="res://crosshair.gd" id="12_bwjys"]
+[ext_resource type="AudioStream" uid="uid://ci46qtbshfibg" path="res://Music/Funk Vol2 B-Town Main.wav" id="12_hsybx"]
+[ext_resource type="AudioStream" uid="uid://cc2v8e1ul522l" path="res://Music/Chiptune Vol5 Ready... GO! Main.wav" id="13_k4dsk"]
+[ext_resource type="Texture2D" uid="uid://cdsbqt81su1cn" path="res://Sprites/UI/crosshair2.png" id="13_rxsyo"]
+
+[sub_resource type="Animation" id="Animation_ydlbq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("11_e3sdf")]
+}
+
+[sub_resource type="Animation" id="Animation_hcly3"]
+resource_name = "idle"
+length = 0.5
+loop_mode = 2
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("11_e3sdf"), ExtResource("13_rxsyo")]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"updateCrosshair"
+}, {
+"args": [],
+"method": &"updateCrosshair"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_76nvc"]
+_data = {
+&"RESET": SubResource("Animation_ydlbq"),
+&"idle": SubResource("Animation_hcly3")
+}
+
+[sub_resource type="Animation" id="Animation_j6pg2"]
+resource_name = "1"
+length = 2.5
+step = 0.4
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"generateLevel1"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Intro/TextureRect:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.2, 1.6, 2, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("5_q7le2"), ExtResource("6_ifero"), ExtResource("5_q7le2"), ExtResource("6_ifero"), ExtResource("5_q7le2"), ExtResource("6_ifero"), ExtResource("5_q7le2")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Intro:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Gong")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_4v7t8"]
+resource_name = "2"
+length = 2.5
+step = 0.4
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"setScenePosition"
+}, {
+"args": [],
+"method": &"generateLevel2"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Intro/TextureRect:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.2, 1.6, 2, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("5_q7le2"), ExtResource("7_b7m0t"), ExtResource("5_q7le2"), ExtResource("7_b7m0t"), ExtResource("5_q7le2"), ExtResource("7_b7m0t"), ExtResource("5_q7le2")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Intro:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1, 1.5, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Intro:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Intro/ColorRect:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Intro/TextureRect:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "method"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Gong")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_h344h"]
+resource_name = "3"
+length = 2.5
+step = 0.4
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.6),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"setScenePosition"
+}, {
+"args": [],
+"method": &"generateLevel3"
+}]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Intro/TextureRect:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.2, 1.6, 2, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("5_q7le2"), ExtResource("8_o2xpk"), ExtResource("5_q7le2"), ExtResource("8_o2xpk"), ExtResource("5_q7le2"), ExtResource("8_o2xpk"), ExtResource("5_q7le2")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Intro:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Gong")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_7u8yg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Intro/TextureRect:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_q7le2")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Intro:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Intro:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Intro/ColorRect:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Intro/TextureRect:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e73s3"]
+_data = {
+&"1": SubResource("Animation_j6pg2"),
+&"2": SubResource("Animation_4v7t8"),
+&"3": SubResource("Animation_h344h"),
+&"RESET": SubResource("Animation_7u8yg")
+}
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_ko71g")
+
+[node name="Rooms" type="Node2D" parent="."]
+
+[node name="Crosshair" type="Sprite2D" parent="."]
+visible = false
+texture_filter = 1
+texture = ExtResource("11_e3sdf")
+hframes = 2
+script = ExtResource("12_bwjys")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Crosshair"]
+libraries = {
+&"": SubResource("AnimationLibrary_76nvc")
+}
+autoplay = "idle"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_e73s3")
+}
+
+[node name="Intro" type="Node2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+top_level = true
+z_index = 4096
+z_as_relative = false
+
+[node name="ColorRect" type="ColorRect" parent="Intro"]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="Intro"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 496.0
+offset_right = 1496.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_q7le2")
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_0v8es")
+volume_db = -20.0
+autoplay = true
+
+[node name="Gong" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_w3o45")
+volume_db = -7.0
+
+[node name="Level1Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_8y68j")
+volume_db = -15.0
+
+[node name="Level2Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_hsybx")
+volume_db = -15.0
+
+[node name="Level3Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_k4dsk")
+volume_db = -13.0

@@ -1,0 +1,100 @@
+[gd_scene load_steps=5 format=3 uid="uid://c4t1bvhuwam78"]
+
+[ext_resource type="Texture2D" uid="uid://cga768vsvwums" path="res://Sprites/UI/UIBackGround.png" id="1_6d6um"]
+[ext_resource type="Script" uid="uid://bx5hny1b3ege1" path="res://inventory.gd" id="2_3lkcw"]
+[ext_resource type="Texture2D" uid="uid://cktvcrg4dx6uq" path="res://Sprites/HilarisIdle1.png" id="3_0g8gc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_amsfg"]
+size = Vector2(820, 530)
+
+[node name="Inventory" type="Area2D"]
+position = Vector2(560, 290)
+collision_layer = 4096
+collision_mask = 4096
+script = ExtResource("2_3lkcw")
+
+[node name="Inventory" type="TextureRect" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 800.0
+offset_bottom = 512.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_6d6um")
+stretch_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="Inventory"]
+layout_mode = 2
+offset_left = 448.0
+offset_top = 32.0
+offset_right = 768.0
+offset_bottom = 480.0
+color = Color(0.00784314, 0.00784314, 0.00784314, 0.796078)
+
+[node name="ColorRect4" type="ColorRect" parent="Inventory"]
+layout_mode = 2
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 352.0
+offset_bottom = 332.0
+color = Color(0.00784314, 0.00784314, 0.00784314, 0.796078)
+
+[node name="TextureRect" type="TextureRect" parent="Inventory/ColorRect4"]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 7.0
+offset_right = 251.0
+offset_bottom = 171.0
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_0g8gc")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Inventory/ColorRect4"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 120.86
+offset_right = 304.0
+offset_bottom = 274.42
+bbcode_enabled = true
+text = "[font=res://Sprites/UI/chunky.ttf][font_size=24][color=#BBBBBB][outline_size=12][outline_color=#000000]DAMAGE=1
+FIRE RATE=1
+MAG SIZE=1
+TIME=01:00:00"
+
+[node name="ColorRect3" type="ColorRect" parent="Inventory"]
+layout_mode = 2
+offset_left = 32.0
+offset_top = 352.0
+offset_right = 352.0
+offset_bottom = 479.0
+color = Color(0.00784314, 0.00784314, 0.00784314, 0.796078)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Inventory/ColorRect3"]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 40.0
+offset_right = 235.0
+offset_bottom = 85.0
+bbcode_enabled = true
+text = "[font=res://Sprites/UI/chunky.ttf][font_size=32][color=#BBBBBB][outline_size=12]DROP"
+
+[node name="ColorRect2" type="ColorRect" parent="Inventory"]
+z_index = -1
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 808.0
+offset_bottom = 520.0
+color = Color(0, 0, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(400, 255)
+shape = SubResource("RectangleShape2D_amsfg")
+
+[node name="Slots" type="Node2D" parent="."]
+
+[connection signal="mouse_entered" from="." to="." method="_on_inventory_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_inventory_mouse_exited"]

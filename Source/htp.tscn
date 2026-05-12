@@ -1,0 +1,221 @@
+[gd_scene load_steps=12 format=3 uid="uid://c3xyoob0uefbj"]
+
+[ext_resource type="AudioStream" uid="uid://cijno2ibobgck" path="res://SFX/button.wav" id="1_4k425"]
+[ext_resource type="Script" uid="uid://bqu21yrv300bn" path="res://htp.gd" id="1_evoch"]
+[ext_resource type="AudioStream" uid="uid://dxlaejl8l0onb" path="res://SFX/pop.wav" id="2_wflof"]
+[ext_resource type="VideoStream" uid="uid://cmgpc1nvgm8e4" path="res://Videos/Walk.ogv" id="4_cqc50"]
+[ext_resource type="VideoStream" uid="uid://bssmwjiq1ldeq" path="res://Videos/Dash.ogv" id="5_2cw2q"]
+[ext_resource type="VideoStream" uid="uid://dgr5mgr3wqlxc" path="res://Videos/Backpack.ogv" id="6_4qo4u"]
+[ext_resource type="VideoStream" uid="uid://b632b6qsnxmdx" path="res://Videos/Gun.ogv" id="6_whcxe"]
+[ext_resource type="VideoStream" uid="uid://o183dih0d0c4" path="res://Videos/Block.ogv" id="8_xd2vs"]
+[ext_resource type="Texture2D" uid="uid://cp4g05oft10wr" path="res://Videos/clock.png" id="9_0vfyx"]
+[ext_resource type="Texture2D" uid="uid://503ekpcsern3" path="res://Sprites/UI/door.png" id="10_rma7d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_axf5d"]
+size = Vector2(515.5, 196)
+
+[node name="HTP" type="Node2D"]
+script = ExtResource("1_evoch")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 1
+color = Color(0, 0, 0, 1)
+
+[node name="Area2D4" type="Area2D" parent="."]
+
+[node name="Back" type="RichTextLabel" parent="Area2D4"]
+offset_left = 820.0
+offset_top = 874.0
+offset_right = 1491.0
+offset_bottom = 1034.0
+mouse_filter = 1
+bbcode_enabled = true
+text = "[font=res://Sprites/UI/glasgow.ttf][font_size=120][color=#CCCCCC]BACK"
+scroll_active = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D4"]
+position = Vector2(969, 930)
+shape = SubResource("RectangleShape2D_axf5d")
+
+[node name="Button" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_4k425")
+volume_db = -9.0
+max_polyphony = 3
+
+[node name="Click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_wflof")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+z_index = 2
+offset_left = 75.0
+offset_top = 61.0
+offset_right = 347.0
+offset_bottom = 251.0
+stream = ExtResource("4_cqc50")
+autoplay = true
+expand = true
+loop = true
+
+[node name="Info" type="RichTextLabel" parent="VideoStreamPlayer"]
+layout_mode = 0
+offset_left = -367.0
+offset_top = 210.0
+offset_right = 638.0
+offset_bottom = 376.0
+mouse_filter = 1
+bbcode_enabled = true
+text = "[font=res://Sprites/UI/chunky.ttf][font_size=32][color=#FFFFFF][center]WASD-move"
+scroll_active = false
+
+[node name="VideoStreamPlayer2" type="VideoStreamPlayer" parent="."]
+z_index = 2
+offset_left = 75.0
+offset_top = 448.0
+offset_right = 347.0
+offset_bottom = 638.0
+stream = ExtResource("5_2cw2q")
+autoplay = true
+expand = true
+loop = true
+
+[node name="Info" type="RichTextLabel" parent="VideoStreamPlayer2"]
+layout_mode = 0
+offset_left = -368.0
+offset_top = 208.0
+offset_right = 637.0
+offset_bottom = 374.0
+mouse_filter = 1
+bbcode_enabled = true
+text = "[font=res://Sprites/UI/chunky.ttf][font_size=32][color=#FFFFFF][center]SHIFT-dash
+SPACE-dash"
+scroll_active = false
+
+[node name="VideoStreamPlayer4" type="VideoStreamPlayer" parent="."]
+z_index = 2
+offset_left = 1512.0
+offset_top = 448.0
+offset_right = 1784.0
+offset_bottom = 638.0
+stream = ExtResource("6_whcxe")
+autoplay = true
+expand = true
+loop = true
+
+[node name="Info" type="RichTextLabel" parent="VideoStreamPlayer4"]
+layout_mode = 0
+offset_left = -367.0
+offset_top = 210.0
+offset_right = 638.0
+offset_bottom = 376.0
+mouse_filter = 1
+bbcode_enabled = true
+text = "[font=res://Sprites/UI/chunky.ttf][font_size=32][color=#FFFFFF][center]2-Switch to weapon
+LEFT CLICK-Shoot
+R-reload
+"
+scroll_active = false
+
+[node name="VideoStreamPlayer3" type="VideoStreamPlayer" parent="."]
+z_index = 2
+offset_left = 808.0
+offset_top = 16.0
+offset_right = 1108.0
+offset_bottom = 316.0
+stream = ExtResource("6_4qo4u")
+autoplay = true
+expand = true
+loop = true
+
+[node name="Info" type="RichTextLabel" parent="VideoStreamPlayer3"]
+layout_mode = 0
+offset_left = -352.0
+offset_top = 304.0
+offset_right = 653.0
+offset_bottom = 470.0
+mouse_filter = 1
+bbcode_enabled = true
+text = "[font=res://Sprites/UI/chunky.ttf][font_size=32][color=#FFFFFF][center]B-inventory"
+scroll_active = false
+
+[node name="Info2" type="RichTextLabel" parent="VideoStreamPlayer3"]
+layout_mode = 0
+offset_left = -352.0
+offset_top = 304.0
+offset_right = 653.0
+offset_bottom = 470.0
+mouse_filter = 1
+bbcode_enabled = true
+text = "[font=res://Sprites/UI/chunky.ttf][color=#FFFFFF][center]
+[font_size=24]
+E-pick up
+G-buy"
+scroll_active = false
+
+[node name="VideoStreamPlayer5" type="VideoStreamPlayer" parent="."]
+z_index = 2
+offset_left = 1512.0
+offset_top = 61.0
+offset_right = 1784.0
+offset_bottom = 251.0
+stream = ExtResource("8_xd2vs")
+autoplay = true
+expand = true
+loop = true
+
+[node name="Info" type="RichTextLabel" parent="VideoStreamPlayer5"]
+layout_mode = 0
+offset_left = -367.0
+offset_top = 210.0
+offset_right = 638.0
+offset_bottom = 376.0
+mouse_filter = 1
+bbcode_enabled = true
+text = "[font=res://Sprites/UI/chunky.ttf][font_size=32][color=#FFFFFF][center]1-Switch to sword
+LEFT CLICK-Block
+[font_size=16]
+[color=#FFFF22]
+Block adds time to your clock!!!"
+scroll_active = false
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = 752.0
+offset_top = 440.0
+offset_right = 1183.0
+offset_bottom = 576.0
+texture = ExtResource("9_0vfyx")
+
+[node name="Info" type="RichTextLabel" parent="TextureRect"]
+layout_mode = 0
+offset_left = -280.0
+offset_top = 152.0
+offset_right = 725.0
+offset_bottom = 318.0
+mouse_filter = 1
+bbcode_enabled = true
+text = "[font=res://Sprites/UI/chunky.ttf][font_size=32][color=#FFFFFF][center]IF THE TIME REACHES ZERO 
+ITS [color=#FF2222]GAME OVER"
+scroll_active = false
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+offset_left = 915.0
+offset_top = 704.0
+offset_right = 979.0
+offset_bottom = 768.0
+texture = ExtResource("10_rma7d")
+
+[node name="Info" type="RichTextLabel" parent="TextureRect2"]
+layout_mode = 0
+offset_left = -464.0
+offset_top = 72.0
+offset_right = 541.0
+offset_bottom = 238.0
+mouse_filter = 1
+bbcode_enabled = true
+text = "[font=res://Sprites/UI/chunky.ttf][font_size=16][color=#BCBCBC][center]press L to give up"
+scroll_active = false
+
+[connection signal="mouse_entered" from="Area2D4" to="." method="_on_area_2d_4_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D4" to="." method="_on_area_2d_4_mouse_exited"]
+[connection signal="finished" from="Click" to="." method="_on_click_finished"]

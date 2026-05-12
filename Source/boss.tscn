@@ -1,0 +1,257 @@
+[gd_scene load_steps=17 format=3 uid="uid://c365xxf7qb5o5"]
+
+[ext_resource type="Script" path="res://boss.gd" id="1_1xpqy"]
+[ext_resource type="Texture2D" uid="uid://bruhvvl0cqsh1" path="res://Sprites/Spritesheets/quartzSpritesheet.png" id="1_h1xsf"]
+[ext_resource type="Texture2D" uid="uid://cmmklcpfpf2ul" path="res://Sprites/shadow.png" id="2_27omj"]
+[ext_resource type="AudioStream" uid="uid://f7pvd5r5q2ij" path="res://SFX/hitmarker.wav" id="4_nr0cu"]
+[ext_resource type="AudioStream" uid="uid://dbjb6ss2nolms" path="res://SFX/death.wav" id="5_fhvk3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3nbd3"]
+size = Vector2(112, 232)
+
+[sub_resource type="Animation" id="Animation_onqxt"]
+resource_name = "Idle"
+length = 1.6
+loop_mode = 1
+step = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_n24im"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pqqnu"]
+_data = {
+"Idle": SubResource("Animation_onqxt"),
+"RESET": SubResource("Animation_n24im")
+}
+
+[sub_resource type="Animation" id="Animation_sa7ag"]
+resource_name = "Fire"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_plxdf"]
+_data = {
+"Fire": SubResource("Animation_sa7ag")
+}
+
+[sub_resource type="Animation" id="Animation_l7e3l"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Shadow:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_xcunb"]
+resource_name = "death"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.719454, 2.55093e-06, 5.77569e-07, 1), Color(1, 1, 1, 1), Color(0.719454, 2.55093e-06, 5.77569e-07, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Shadow:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.4),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Death")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_g23cj"]
+resource_name = "hit"
+length = 0.2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.719454, 2.55093e-06, 5.77569e-07, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hitmarker")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bsjva"]
+_data = {
+"RESET": SubResource("Animation_l7e3l"),
+"death": SubResource("Animation_xcunb"),
+"hit": SubResource("Animation_g23cj")
+}
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pshn6"]
+random_pitch = 1.2
+random_volume_offset_db = 1.0
+streams_count = 1
+stream_0/stream = ExtResource("4_nr0cu")
+
+[node name="Boss" type="CharacterBody2D"]
+position = Vector2(960, 528)
+collision_layer = 256
+collision_mask = 5
+script = ExtResource("1_1xpqy")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+z_index = 2
+z_as_relative = false
+scale = Vector2(2, 2)
+texture = ExtResource("1_h1xsf")
+hframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_3nbd3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_pqqnu")
+}
+autoplay = "Idle"
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = 1
+texture_filter = 1
+position = Vector2(0, 112)
+scale = Vector2(0.925, 0.925)
+texture = ExtResource("2_27omj")
+
+[node name="HitDetection" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 12
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitDetection"]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_3nbd3")
+
+[node name="AnimationPlayer3" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_plxdf")
+}
+
+[node name="Spike" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 12
+
+[node name="BulletSpawnPosition" type="Node2D" parent="."]
+position = Vector2(-32, 56)
+
+[node name="BossAttackStart" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_bsjva")
+}
+
+[node name="Hitmarker" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStreamRandomizer_pshn6")
+volume_db = -9.0
+max_polyphony = 100
+
+[node name="Death" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_fhvk3")
+volume_db = -8.0
+
+[connection signal="area_entered" from="HitDetection" to="." method="_on_hit_detection_area_entered"]
+[connection signal="body_entered" from="Spike" to="." method="_on_spike_body_entered"]
+[connection signal="timeout" from="BossAttackStart" to="." method="_on_boss_attack_start_timeout"]

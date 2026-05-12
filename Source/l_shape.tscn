@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3 uid="uid://dbnag3rnofatf"]
+
+[ext_resource type="PackedScene" uid="uid://cj4my3gsgpe7l" path="res://crate.tscn" id="1_xbhju"]
+
+[node name="LShape" type="Node2D"]
+
+[node name="Crate10" parent="." instance=ExtResource("1_xbhju")]
+position = Vector2(0, -256)
+
+[node name="Crate11" parent="." instance=ExtResource("1_xbhju")]
+position = Vector2(0, -192)
+
+[node name="Crate12" parent="." instance=ExtResource("1_xbhju")]
+position = Vector2(0, -128)
+
+[node name="Crate13" parent="." instance=ExtResource("1_xbhju")]
+position = Vector2(0, -64)
+
+[node name="Crate14" parent="." instance=ExtResource("1_xbhju")]
+
+[node name="Crate15" parent="." instance=ExtResource("1_xbhju")]
+position = Vector2(64, 0)
+
+[node name="Crate16" parent="." instance=ExtResource("1_xbhju")]
+position = Vector2(128, 0)
+
+[node name="Crate17" parent="." instance=ExtResource("1_xbhju")]
+position = Vector2(192, 0)
+
+[node name="Crate18" parent="." instance=ExtResource("1_xbhju")]
+position = Vector2(256, 0)
